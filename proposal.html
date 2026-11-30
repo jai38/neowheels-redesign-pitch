@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neo Wheels — Website Redesign Proposal</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#141414;--ink2:#3b3a38;--mute:#77746e;--line:#e2ded6;--paper:#faf9f6;--red:#d71f17;--gold:#b8923a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#e9e6e0;font-family:"Inter Tight",system-ui,sans-serif;color:var(--ink);line-height:1.6;font-size:15.5px;-webkit-font-smoothing:antialiased}
+.page{max-width:880px;margin:40px auto;background:var(--paper);padding:72px 80px;box-shadow:0 20px 60px #0000001a}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05}
+.k{font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.todo{background:#fff3b0;padding:0 4px;border-radius:3px}
+h1{font-size:64px;margin:18px 0 18px}
+h1 i,h2 i{color:var(--red)}
+h2{font-size:38px;margin:8px 0 18px}
+h3{font-size:16px;font-weight:700;margin-bottom:4px}
+p{color:var(--ink2)}
+section{padding:46px 0;border-top:1px solid var(--line)}
+.cover{padding-bottom:40px}
+.meta{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:34px}
+.meta div{border-top:2px solid var(--ink);padding-top:10px;font-size:13.5px;color:var(--mute)}
+.meta b{display:block;color:var(--ink);font-size:16px}
+ul.obs{list-style:none;display:grid;gap:10px}
+ul.obs li{padding-left:22px;position:relative;color:var(--ink2)}
+ul.obs li::before{content:"—";position:absolute;left:0;color:var(--red)}
+.points{display:grid;gap:0;counter-reset:n}
+.pt{display:grid;grid-template-columns:62px 1fr;padding:20px 0;border-bottom:1px solid var(--line)}
+.pt::before{counter-increment:n;content:counter(n,decimal-leading-zero);font-family:"Instrument Serif",serif;font-size:36px;line-height:1;color:var(--gold)}
+.pt p{font-size:14.5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.box{border:1px solid var(--line);border-radius:6px;padding:22px 24px;background:#fff}
+.box.dark{background:var(--ink);border-color:var(--ink)}
+.box.dark *{color:#eee}
+.box h3{margin-bottom:12px}
+.box ul{padding-left:18px;display:grid;gap:6px;font-size:14.5px;color:var(--ink2)}
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tl div{background:#fff;border:1px solid var(--line);border-radius:6px;padding:18px}
+.tl b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
+.tl p{font-size:13.5px}
+.price{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;align-items:stretch}
+.price .amt{background:var(--ink);color:#fff;border-radius:6px;padding:30px 32px;display:flex;flex-direction:column;justify-content:space-between;gap:26px}
+.price .amt .lbl{font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.price .amt .num{font-size:64px;color:#fff;margin:10px 0 8px}
+.price .amt p{color:#bbb;font-size:14px}
+.price .inc{list-style:none;border-top:1px solid #333;padding-top:18px;display:grid;gap:9px}
+.price .inc li{color:#e6e3dd;font-size:14px;padding-left:24px;position:relative}
+.price .inc li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:700}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.why div{border-top:2px solid var(--red);padding-top:12px}
+.why p{font-size:14px}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.links a{border:1px solid var(--ink);padding:10px 16px;border-radius:4px;font-weight:600;font-size:14px;color:var(--ink);text-decoration:none}
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px}
+.sign div{border-top:1px solid var(--ink);padding-top:8px;font-size:13px;color:var(--mute)}
+@media (max-width:760px){.page{margin:0;padding:40px 22px}h1{font-size:44px}.two,.price,.why,.meta,.sign{grid-template-columns:1fr}.tl{grid-template-columns:1fr 1fr}}
+@media print{body{background:#fff}.page{margin:0;box-shadow:none;padding:0 6mm;max-width:none}section{break-inside:avoid}.links{display:none}.todo{background:none}@page{size:A4;margin:16mm}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="cover">
+  <span class="k">Website redesign proposal</span>
+  <h1 class="serif">A premium new face for <i>neowheels.com</i> — without touching what already works.</h1>
+  <p style="font-size:17px">A complete front-end redesign of the Neo Wheels website, covering the homepage, product pages and all supporting pages, on desktop and mobile. The backend, URLs and SEO stay exactly as they are.</p>
+  <div class="meta">
+    <div>Prepared for<b>Neo Wheels Limited</b></div>
+    <div>Date<b>December 2026</b></div>
+  </div>
+</div>
+
+<section>
+  <span class="k">Where we are today</span>
+  <h2 class="serif">The site has strong SEO. Its design is <i>10+ years old.</i></h2>
+  <p style="margin-bottom:18px">neowheels.com ranks well and brings in steady traffic. The design behind it no longer matches a brand that sponsors Punjab Kings and shows at Auto Expo. What we found when we reviewed the site:</p>
+  <ul class="obs">
+    <li>The look and layout date from the early 2010s. Neo is India’s No.1 alloy brand, but the site doesn’t look premium.</li>
+    <li>Most visitors are on phones, and the mobile experience is a shrunken desktop site with no quick “Call” or “Find by car” action.</li>
+    <li>The homepage is busy and the strongest selling points (28 years, BIS certified, lifetime structural warranty) get lost.</li>
+    <li>Product pages hold great information (specs, fitment, warranty, comparison), but it is laid out as one long, hard-to-scan block.</li>
+    <li>Small details look out of date: a ©2024 footer, contact numbers that differ between sections, and repeated testimonial blocks.</li>
+  </ul>
+</section>
+
+<section>
+  <span class="k">Scope · What we will deliver</span>
+  <h2 class="serif">Nine things this project covers</h2>
+  <div class="points">
+    <div class="pt"><div><h3>A new premium design system, applied site-wide</h3><p>New typography, colours, buttons, icons, spacing and product cards, built around your existing logo and red-gold identity. Every page gets a consistent, premium look in a single update.</p></div></div>
+    <div class="pt"><div><h3>Homepage redesign, desktop and mobile</h3><p>Built from the concept you choose (A “Midnight” or B “Showroom”), with all current homepage content kept: top sellers, car and size finder, Neo updates, testimonials and FAQs.</p></div></div>
+    <div class="pt"><div><h3>Product listing and filter pages</h3><p>Buy Alloys, Sale, Find by Car and Find by Size results, with a clean grid, clear prices and savings, and easier filters on mobile.</p></div></div>
+    <div class="pt"><div><h3>Product detail page</h3><p>Larger product images, finish switcher, specs at a glance, a “Suitable for your car” block, and the warranty and comparison content arranged in tidy tabs. On mobile, Buy Now and Enquire stay visible at the bottom of the screen.</p></div></div>
+    <div class="pt"><div><h3>Cart, checkout and sign-in screens restyled</h3><p>A visual refresh only. The same flow, payment gateway and order logic stay as they are, so nothing breaks.</p></div></div>
+    <div class="pt"><div><h3>Blog, About, Contact, FAQ, Warranty and policy pages</h3><p>Shared, well-designed templates, so every content page looks as premium as the homepage.</p></div></div>
+    <div class="pt"><div><h3>Mobile-first experience</h3><p>A sticky bottom bar (Home, Shop, My Car, Call), tap-to-call, thumb-friendly filters, and lighter pages with lazy-loaded images and modern fonts for faster loading.</p></div></div>
+    <div class="pt"><div><h3>SEO-safe launch</h3><p>No URL changes, and every SEO element stays identical (see the next section). We launch on a staging copy first, then compare a full crawl from before and after so that nothing has moved.</p></div></div>
+    <div class="pt"><div><h3>15 days of post-launch support</h3><p>Any bug or display issue found after go-live is fixed at no extra cost during the first 15 days.</p></div></div>
+  </div>
+</section>
+
+<section>
+  <span class="k">SEO protection</span>
+  <h2 class="serif">Your 10 years of SEO <i>stays intact.</i></h2>
+  <div class="two">
+    <div class="box">
+      <h3>Stays exactly the same</h3>
+      <ul>
+        <li>Every URL, including all product, blog and category links</li>
+        <li>Page titles and meta descriptions</li>
+        <li>H1 / H2 headings and page text</li>
+        <li>Image file names and alt text</li>
+        <li>Structured data, canonical tags, sitemap and robots.txt</li>
+        <li>Internal links, Analytics and tracking codes</li>
+        <li>Backend, admin panel, database and payment gateway</li>
+      </ul>
+    </div>
+    <div class="box dark">
+      <h3>What changes</h3>
+      <ul>
+        <li>Visual design: layout, typography, colours and imagery treatment</li>
+        <li>Front-end templates (HTML/CSS) for each page type</li>
+        <li>Mobile layouts and navigation</li>
+        <li>Front-end performance: image lazy-loading and lighter CSS</li>
+      </ul>
+      <p style="margin-top:16px;font-size:13.5px;color:#aaa">Our safeguard: we crawl the full site before and after launch and compare URLs, titles, meta and headings line by line before going live.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <span class="k">Keeping it lean</span>
+  <h2 class="serif">What’s <i>not</i> included</h2>
+  <p style="margin-bottom:16px">To deliver this in a single, fast project at this budget, the following are out of scope. Any of them can be quoted separately later if needed.</p>
+  <div class="two">
+    <div class="box"><ul>
+      <li>Backend, admin panel or database changes</li>
+      <li>New features (wishlist, reviews, new filters, comparisons)</li>
+      <li>Changes to payment, shipping or order logic</li>
+      <li>Hosting or server migration</li>
+    </ul></div>
+    <div class="box"><ul>
+      <li>New copywriting, product photography or video</li>
+      <li>SEO campaigns, keyword or content changes</li>
+      <li>Changes to Neo WheelMatch</li>
+      <li>More than 2 rounds of design revisions</li>
+    </ul></div>
+  </div>
+</section>
+
+<section>
+  <span class="k">Timeline</span>
+  <h2 class="serif">One project, one launch, <i>about 4 weeks.</i></h2>
+  <p style="margin-bottom:18px">No phases and no long engagement. The weeks below are only how we track progress; the new site goes live in one release.</p>
+  <div class="tl">
+    <div><b>Week 1</b><p>Finalise the chosen homepage concept, plus product and listing page designs. 2 revision rounds.</p></div>
+    <div><b>Week 2</b><p>Build the design system, header, footer, homepage and listing templates on staging.</p></div>
+    <div><b>Week 3</b><p>Build the product page, cart, checkout and all content pages. Mobile polish.</p></div>
+    <div><b>Week 4</b><p>Cross-device QA, SEO crawl comparison, your sign-off, then go live.</p></div>
+  </div>
+  <p style="margin-top:16px;font-size:14px">The timeline assumes feedback from your team within 2 working days of each review.</p>
+</section>
+
+<section>
+  <span class="k">Why us</span>
+  <h2 class="serif">We already know <i>Neo Wheels.</i></h2>
+  <div class="why">
+    <div><h3>We built WheelMatch</h3><p>We designed and built neowheelmatch.com, so we already know your brand, catalogue, sizes and fitment data. You don’t pay for onboarding.</p></div>
+    <div><h3>One consistent brand</h3><p>The new site and WheelMatch will look and feel like one family, which helps the try-before-you-buy journey convert.</p></div>
+    <div><h3>Low risk</h3><p>We redesign the front end only and keep URLs and SEO frozen. Everything is tested on staging before launch, so your rankings and sales are protected.</p></div>
+  </div>
+</section>
+
+<section>
+  <span class="k">Investment</span>
+  <h2 class="serif">Fixed price, <i>no surprises.</i></h2>
+  <div class="price">
+    <div class="amt">
+      <div>
+        <p class="lbl">Complete front-end redesign</p>
+        <div class="serif num">₹75,000</div>
+        <p>+ GST as applicable · fixed price for the full scope above</p>
+      </div>
+      <ul class="inc">
+        <li>Homepage, listing, product, cart and all content pages</li>
+        <li>Desktop and mobile layouts</li>
+        <li>Two rounds of design revisions</li>
+        <li>SEO-safe launch with a before-and-after crawl check</li>
+        <li>15 days of post-launch support</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Payment terms</h3>
+      <ul>
+        <li>50% to start the project</li>
+        <li>50% on go-live</li>
+      </ul>
+      <h3 style="margin-top:16px">We’ll need from you</h3>
+      <ul>
+        <li>Access to the current code and a staging copy</li>
+        <li>High-resolution logo and product images (if available)</li>
+        <li>One point of contact for feedback</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <span class="k">Homepage concepts</span>
+  <h2 class="serif">Two directions to choose from</h2>
+  <div class="two">
+    <div class="box"><h3>Concept A · “Midnight”</h3><p style="font-size:14.5px">Dark, cinematic and bold, like a performance-car brand. Strong wide type, red accents, the car finder built into the hero, and product cards that turn on hover.</p></div>
+    <div class="box"><h3>Concept B · “Showroom”</h3><p style="font-size:14.5px">Light, editorial and refined, like a luxury catalogue. Elegant serif headlines, products shown like objects in a gallery, and a calm, trustworthy feel.</p></div>
+  </div>
+  <div class="links"><a href="concept-a-midnight.html">View Concept A →</a><a href="concept-b-showroom.html">View Concept B →</a></div>
+</section>
+
+</div>
+</body>
+</html>

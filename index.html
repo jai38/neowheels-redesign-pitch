@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neo Wheels — Homepage Concepts</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#121212;color:#eee;font-family:"Inter Tight",system-ui,sans-serif;min-height:100vh}
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px 36px;border-bottom:1px solid #2a2a2a;gap:20px;flex-wrap:wrap}
+.top h1{font-family:"Instrument Serif",serif;font-weight:400;font-size:30px}
+.top h1 i{color:#e2231a}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap}
+.ctrl button,.ctrl a{background:#1e1e1e;border:1px solid #333;color:#ddd;font:600 13.5px "Inter Tight",sans-serif;padding:10px 16px;border-radius:6px;cursor:pointer;text-decoration:none}
+.ctrl button.on{background:#e2231a;border-color:#e2231a;color:#fff}
+.ctrl .sep{width:1px;background:#333;margin:0 6px}
+.stage{display:flex;gap:40px;justify-content:center;align-items:flex-start;padding:36px}
+.desk{flex:1;max-width:1100px}
+.desk .bar{background:#2a2a2a;border-radius:10px 10px 0 0;height:34px;display:flex;align-items:center;gap:7px;padding:0 14px}
+.desk .bar i{width:11px;height:11px;border-radius:50%;background:#555}
+.desk .frame{position:relative;width:100%;aspect-ratio:1440/860;overflow:hidden;background:#000;border-radius:0 0 10px 10px}
+.desk iframe{position:absolute;top:0;left:0;width:1440px;height:860px;border:0;transform-origin:0 0}
+.phone{flex:none;width:300px;height:620px;border-radius:44px;background:#000;border:10px solid #2a2a2a;position:relative;overflow:hidden;box-shadow:0 30px 60px #0008}
+.phone::before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:90px;height:24px;background:#000;border-radius:20px;z-index:2}
+.phone iframe{width:375px;height:750px;border:0;transform:scale(.7467);transform-origin:0 0}
+.label{text-align:center;color:#888;font-size:13px;margin-top:12px}
+.desc{max-width:1100px;margin:0 auto;padding:0 36px 40px;color:#aaa;font-size:15px;line-height:1.6}
+.desc b{color:#fff}
+@media (max-width:1000px){.desk{display:none}.stage{padding:24px}}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>Neo Wheels · <i>Homepage concepts</i></h1>
+  <div class="ctrl">
+    <button class="on" data-c="a">Concept A · Midnight</button>
+    <button data-c="b">Concept B · Showroom</button>
+    <span class="sep"></span>
+    <a id="open" href="concept-a-midnight.html" target="_blank">Open full page ↗</a>
+    <a href="proposal.html" target="_blank">Proposal ↗</a>
+  </div>
+</div>
+<div class="stage">
+  <div class="desk"><div class="bar"><i></i><i></i><i></i></div><div class="frame"><iframe id="fd" src="concept-a-midnight.html" title="Desktop preview"></iframe></div><div class="label">Desktop · 1440px</div></div>
+  <div><div class="phone"><iframe id="fm" src="concept-a-midnight.html" title="Mobile preview"></iframe></div><div class="label">Mobile · 375px</div></div>
+</div>
+<p class="desc" id="desc"></p>
+<script>
+const C={a:["concept-a-midnight.html","<b>Concept A, “Midnight”:</b> dark, cinematic and bold, like a performance-car brand. Wide automotive type, red accents, the car and size finder built into the hero, and product cards that turn on hover."],
+         b:["concept-b-showroom.html","<b>Concept B, “Showroom”:</b> light, editorial and refined, like a luxury catalogue. Serif headlines, products shown as gallery objects, and a calm, trustworthy feel."]};
+const fd=document.getElementById("fd"),fm=document.getElementById("fm");
+function fit(){const f=document.querySelector(".desk .frame");fd.style.transform=`scale(${f.clientWidth/1440})`}
+function show(c){fd.src=fm.src=C[c][0];open.href=C[c][0];desc.innerHTML=C[c][1];document.querySelectorAll("button[data-c]").forEach(b=>b.classList.toggle("on",b.dataset.c===c))}
+document.querySelectorAll("button[data-c]").forEach(b=>b.onclick=()=>show(b.dataset.c));
+addEventListener("resize",fit);fit();show("a");
+</script>
+</body>
+</html>
