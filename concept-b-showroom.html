@@ -214,6 +214,50 @@ footer{background:var(--ink);color:#d8d4cc;padding:90px 0 36px;margin-top:120px}
   .bottom-bar a:last-child{background:var(--ink);color:#fff;border-color:var(--ink)}
   .bottom-bar svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}
 }
+/* ===== futuristic depth layer ===== */
+body::before{content:"";position:fixed;inset:-20%;pointer-events:none;z-index:-1;filter:blur(60px);opacity:.75;
+  background:radial-gradient(500px 380px at 82% 18%,#d71f1724,transparent 70%),radial-gradient(520px 420px at 12% 60%,#b8923a26,transparent 70%),radial-gradient(600px 400px at 70% 90%,#7d8fb02a,transparent 70%);animation:aur 18s ease-in-out infinite alternate}
+@keyframes aur{to{transform:translate(-4%,3%) rotate(8deg)}}
+.hero-img{perspective:1300px;background:radial-gradient(circle at 50% 46%,#fff 0,#fbfaf7 40%,transparent 68%)}
+.turn{position:relative;transform-style:preserve-3d;transform:rotateY(calc(-16deg + var(--ry,0deg))) rotateX(calc(5deg + var(--rx,0deg)));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.hero-img .turn img{mix-blend-mode:normal;-webkit-mask-image:radial-gradient(circle closest-side,#000 90%,transparent 100%);mask-image:radial-gradient(circle closest-side,#000 90%,transparent 100%);
+  -webkit-box-reflect:below -2% linear-gradient(transparent 82%,#ffffff55);filter:contrast(1.06) drop-shadow(0 30px 30px #00000022)}
+.orbit{position:absolute;inset:8%;border-radius:50%;border:1px solid #d71f1750;pointer-events:none;animation:orb 14s linear infinite}
+.orbit::after{content:"";position:absolute;top:-5px;left:50%;width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 14px var(--red)}
+.o2{inset:-2%;border-color:#b8923a66;animation:orb2 22s linear infinite reverse}
+.o2::after{background:var(--gold);box-shadow:0 0 14px var(--gold)}
+@keyframes orb{from{transform:rotateX(76deg) rotateZ(0)}to{transform:rotateX(76deg) rotateZ(360deg)}}
+@keyframes orb2{from{transform:rotateX(72deg) rotateY(12deg) rotateZ(0)}to{transform:rotateX(72deg) rotateY(12deg) rotateZ(360deg)}}
+.chip3d{position:absolute;padding:9px 15px;border-radius:999px;background:#ffffffb0;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #fff;
+  box-shadow:0 18px 40px #0000001f,inset 0 1px 0 #fff;font-size:12.5px;font-weight:600;white-space:nowrap;color:var(--ink)}
+.chip3d::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red);margin-right:8px;vertical-align:middle}
+.c1{top:9%;left:-2%;transform:translateZ(90px)}.c2{top:44%;right:-6%;transform:translateZ(140px)}.c3{bottom:20%;left:2%;transform:translateZ(60px)}
+.podium{position:absolute;left:12%;right:12%;bottom:-3%;height:15%;border-radius:50%;background:radial-gradient(ellipse at 50% 45%,#ffffff 0,#efebe4 55%,transparent 72%);box-shadow:0 26px 40px -24px #00000035}
+.hero-img .cap{z-index:3;background:#ffffffc4;backdrop-filter:blur(14px)}
+.finder{background:#ffffffa8;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-color:#ffffffcc;box-shadow:0 40px 80px -30px #0000003a,inset 0 1px 0 #fff}
+.pgrid{background:transparent;border:0;gap:18px}
+.prod{background:#ffffff70;border:1px solid #ffffffd0;border-radius:10px;backdrop-filter:blur(10px);box-shadow:0 1px 0 #fff inset,0 10px 30px -20px #0000002a}
+.prod:hover{background:#fff;box-shadow:0 40px 70px -30px #00000040}
+.prod .ph{background:radial-gradient(circle at 50% 42%,#fff 0,#f4f2ee 55%,transparent 72%);border-radius:8px}
+.prod .ph img{-webkit-box-reflect:below -8% linear-gradient(transparent 80%,#ffffff66)}
+.tilt{position:relative;transform-style:preserve-3d;will-change:transform}
+.tilt::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;opacity:0;transition:opacity .3s;
+  background:radial-gradient(380px circle at var(--gx,50%) var(--gy,50%),#ffffffb0,transparent 45%);mix-blend-mode:soft-light}
+.tilt:hover::before{opacity:1}
+.story{position:relative;box-shadow:0 60px 100px -40px #00000066}
+.story .l{position:relative;overflow:hidden}
+.story .l::before{content:"";position:absolute;left:-30%;right:-30%;bottom:-10%;height:60%;background-image:linear-gradient(#b8923a30 1px,transparent 1px),linear-gradient(90deg,#b8923a30 1px,transparent 1px);background-size:44px 44px;transform:perspective(400px) rotateX(70deg);transform-origin:bottom;-webkit-mask-image:linear-gradient(transparent,#000);mask-image:linear-gradient(transparent,#000);animation:fl 4s linear infinite}
+@keyframes fl{to{background-position:0 44px}}
+.story .l>*{position:relative}
+.story .big{background:linear-gradient(180deg,#f3dc9a,#b8923a 55%,#6e5420);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 20px 30px #b8923a44)}
+.wm-vis{box-shadow:0 40px 80px -40px #00000044;background:linear-gradient(160deg,#f0ede7,#dcd7ce)}
+.wm-vis svg{filter:drop-shadow(0 30px 20px #00000030)}
+.contact{background:#ffffffb0;backdrop-filter:blur(14px);box-shadow:0 30px 60px -30px #00000030}
+.news h2 i{background:linear-gradient(90deg,#f3dc9a,#b8923a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rv{opacity:0;transform:translateY(46px) scale(.97);filter:blur(8px);transition:opacity 1s,transform 1s cubic-bezier(.2,.7,.2,1),filter 1s}
+.rv.in{opacity:1;transform:none;filter:none}
+@media (max-width:900px){.c1{left:2%}.c2{right:0}.pgrid{gap:10px}.hero-img{max-width:420px;justify-self:center;width:100%}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.rv{opacity:1;transform:none;filter:none}}
 </style>
 </head>
 <body>
@@ -252,7 +296,12 @@ footer{background:var(--ink);color:#d8d4cc;padding:90px 0 36px;margin-top:120px}
         </div>
       </div>
       <div class="hero-img">
-        <img src="https://www.neowheels.com/images/Upload/product/18-Surya-5x114-BM---13-(1)_26695.jpg" alt="Neo Wheels Surya 18 inch alloy wheel in black machined finish">
+        <div class="orbit o1"></div><div class="orbit o2"></div>
+        <div class="podium"></div>
+        <div class="turn" id="w3d">
+          <img src="https://www.neowheels.com/images/Upload/product/18-Surya-5x114-BM---13-(1)_26695.jpg" alt="Neo Wheels Surya 18 inch alloy wheel in black machined finish">
+          <span class="chip3d c1">18 × 8.5"</span><span class="chip3d c2">PCD 5 × 114.3</span><span class="chip3d c3">Black Machined</span>
+        </div>
         <div class="cap"><b>Surya · 18" Black Machined</b>From ₹14,915 per wheel · <a href="https://www.neowheels.com/surya/18x8-5-surya-5x114-3-bm">View</a></div>
       </div>
     </div>
@@ -428,6 +477,22 @@ const T=[["“Neo Wheels’s WheelMatch helped me pick my new set of wheels! The
 let ti=0;const showT=i=>{ti=i;const t=T[i];q.textContent=t[0];qn.textContent=t[1];qc.textContent=t[2];qi.src="https://www.neowheels.com/static/front/images/testimonials/"+t[3];document.querySelectorAll(".dots button").forEach((b,j)=>b.classList.toggle("on",j===i))};
 document.querySelectorAll(".dots button").forEach(b=>b.onclick=()=>showT(+b.dataset.i));
 setInterval(()=>showT((ti+1)%T.length),6000);
+(()=>{
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.head,.prod,.finder,.story,.wm>*,.tq,.jpost,details,.contact,.news').forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=(i%3)*90+'ms';io.observe(el)});
+const W=document.getElementById('w3d');
+if(!fine)return;
+document.querySelectorAll('.prod,.contact,.wm-vis,.finder>div').forEach(el=>{el.classList.add('tilt');
+  el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    el.style.transition='transform .12s ease-out';el.style.transitionDelay='0ms';
+    el.style.transform=`perspective(900px) rotateX(${(.5-y)*9}deg) rotateY(${(x-.5)*11}deg) translateY(-4px)`;
+    el.style.setProperty('--gx',x*100+'%');el.style.setProperty('--gy',y*100+'%')});
+  el.addEventListener('mouseleave',()=>{el.style.transition='transform .7s cubic-bezier(.2,.7,.2,1)';el.style.transform=''})});
+if(W)addEventListener('mousemove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
+  W.style.setProperty('--ry',x*34+'deg');W.style.setProperty('--rx',-y*22+'deg');
+  document.documentElement.style.setProperty('--mx',e.clientX+'px');document.documentElement.style.setProperty('--my',e.clientY+'px')});
+})();
 </script>
 </body>
 </html>
