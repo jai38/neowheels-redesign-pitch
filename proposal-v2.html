@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neo Wheels — Website Redesign Proposal v2</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--ink2:#3d3d3d;--mute:#7a7a7a;--line:#e6e6e3;--soft:#f5f5f3;--red:#e2231a;--green:#16a34a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#ececea;font-family:Inter,system-ui,sans-serif;color:var(--ink);line-height:1.6;font-size:15.5px;-webkit-font-smoothing:antialiased}
+.page{max-width:900px;margin:40px auto;background:#fff;padding:72px 80px;box-shadow:0 20px 60px #0000001a;border-radius:6px}
+.h{font-family:Sora,sans-serif;font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.k{font:700 11.5px Sora,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red);display:inline-flex;align-items:center;gap:10px}
+.k::before{content:"";width:18px;height:2px;background:var(--red)}
+h1{font-size:54px;margin:18px 0}
+h1 i,h2 i{font-style:normal;color:var(--red)}
+h2{font-size:34px;margin:10px 0 18px}
+h3{font:700 16px Sora,sans-serif;margin-bottom:4px;letter-spacing:-.01em}
+p{color:var(--ink2)}
+section{padding:48px 0;border-top:1px solid var(--line)}
+.cover{padding-bottom:40px}
+.ver{display:inline-block;background:var(--soft);border-radius:999px;padding:6px 12px;font:600 12px Sora,sans-serif;margin-left:10px;color:var(--ink)}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+.meta div{border-top:2px solid var(--ink);padding-top:10px;font-size:13.5px;color:var(--mute)}
+.meta b{display:block;color:var(--ink);font-size:16px}
+.heard{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.heard div{background:var(--soft);border-radius:14px;padding:16px 18px;font-size:14.5px;color:var(--ink2)}
+.heard b{display:block;color:var(--ink);font:700 14.5px Sora,sans-serif;margin-bottom:2px}
+.points{counter-reset:n}
+.pt{display:grid;grid-template-columns:62px 1fr;padding:20px 0;border-bottom:1px solid var(--line)}
+.pt::before{counter-increment:n;content:counter(n,decimal-leading-zero);font:800 30px/1 Sora,sans-serif;color:var(--red)}
+.pt p{font-size:14.5px}
+.pt .tag{display:inline-block;font:700 10.5px Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:var(--red);color:#fff;border-radius:999px;padding:3px 8px;margin-left:8px;vertical-align:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{border:1px solid var(--line);border-radius:16px;padding:22px 24px;background:#fff}
+.box.dark{background:var(--ink);border-color:var(--ink)}
+.box.dark *{color:#eee}
+.box h3{margin-bottom:12px}
+.box ul{padding-left:18px;display:grid;gap:6px;font-size:14.5px;color:var(--ink2)}
+.tl{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.tl div{background:var(--soft);border-radius:14px;padding:16px}
+.tl b{display:block;font:700 11.5px Sora,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
+.tl p{font-size:13px}
+.price{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+.amt{background:var(--ink);color:#fff;border-radius:18px;padding:30px 32px;display:flex;flex-direction:column;gap:24px;position:relative;overflow:hidden}
+.amt::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;border:26px solid #e2231a22}
+.amt .lbl{font:700 11.5px Sora,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#ff6b63}
+.amt .num{font:800 58px Sora,sans-serif;letter-spacing:-.03em;margin:10px 0 6px}
+.amt p{color:#bbb;font-size:14px}
+.inc{list-style:none;border-top:1px solid #333;padding-top:18px;display:grid;gap:9px}
+.inc li{color:#e6e3dd;font-size:14px;padding-left:24px;position:relative}
+.inc li::before{content:"✓";position:absolute;left:0;color:#ff6b63;font-weight:700}
+.cmp{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+.cmp th,.cmp td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp th{font:700 11.5px Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.cmp td:last-child{font-weight:600}
+.cmp td:nth-child(2){color:var(--mute)}
+.demo{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.demo a{display:block;border:1px solid var(--line);border-radius:16px;padding:18px;text-decoration:none;color:var(--ink);transition:.2s}
+.demo a:hover{border-color:var(--red);transform:translateY(-2px)}
+.demo a b{display:block;font:700 15px Sora,sans-serif}
+.demo a span{font-size:13px;color:var(--mute)}
+.demo a i{font-style:normal;color:var(--red);font-weight:700}
+.note{background:#fff7f6;border:1px solid #f6d3d0;border-radius:14px;padding:16px 20px;font-size:14.5px;color:var(--ink2);margin-top:16px}
+.note b{color:var(--ink)}
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:50px}
+.sign div{border-top:1px solid var(--ink);padding-top:8px;font-size:13px;color:var(--mute)}
+@media (max-width:760px){.page{margin:0;padding:40px 22px;border-radius:0}h1{font-size:38px}h2{font-size:28px}.two,.price,.meta,.sign,.heard,.demo{grid-template-columns:1fr}.tl{grid-template-columns:1fr 1fr}.pt{grid-template-columns:46px 1fr}}
+@media print{body{background:#fff}.page{margin:0;box-shadow:none;padding:0 6mm;max-width:none}section{break-inside:avoid}.demo{display:none}@page{size:A4;margin:16mm}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="cover">
+  <span class="k">Website redesign proposal</span><span class="ver">v2 · updated after our meeting</span>
+  <h1 class="h">A premium, <i>3D-first</i> online showroom for neowheels.com.</h1>
+  <p style="font-size:17px">A full redesign of the Neo Wheels website, built around the direction you chose: a clean white canvas, Neo red, a cinematic 3D wheel carousel, proper shop filters and an e-commerce experience that feels as premium as the wheels. Every URL stays the same, so your search rankings are protected.</p>
+  <div class="meta">
+    <div>Prepared for<b>Neo Wheels Limited</b></div>
+    <div>Date<b>December 2026</b></div>
+    <div>Investment<b>₹1,25,000 + GST</b></div>
+  </div>
+</div>
+
+<section>
+  <span class="k">What we heard</span>
+  <h2 class="h">Your brief, in <i>your words.</i></h2>
+  <div class="heard">
+    <div><b>White, red, modern</b>Go with the Showroom colour scheme: white background, Neo red as the main colour, other colours where they help.</div>
+    <div><b>The hero is the star</b>A video or 3D wheel carousel like Vossen and BBS, using the 3D renders you already have of every wheel.</div>
+    <div><b>Filters that really work</b>Shop by car and by size like BBS, and go further: design, finish, price, width.</div>
+    <div><b>Feel like real e-commerce</b>Listing pages with 3–4 large products per row instead of 8, and a Buy Now button on every product.</div>
+    <div><b>Fix the product page</b>Rebuild it completely so it sells the wheel and makes buying easy.</div>
+    <div><b>Same URLs, better content</b>Keep every URL (e.g. /car/hyundai-creta). Content can be rewritten and redesigned, including about 20 static pages.</div>
+  </div>
+</section>
+
+<section>
+  <span class="k">See it working</span>
+  <h2 class="h">We’ve already built a <i>working demo.</i></h2>
+  <p>Three linked pages in the approved direction, using your real Hyundai Creta catalogue (69 products, real prices and images). Switch between desktop, tablet and mobile from the bar at the bottom of each page.</p>
+  <div class="demo">
+    <a href="client-demo/index.html"><b>Home</b><span>3D hero carousel, wheel finder, best sellers</span><br><i>Open →</i></a>
+    <a href="client-demo/listing.html"><b>Listing</b><span>/car/hyundai-creta with live filters</span><br><i>Open →</i></a>
+    <a href="client-demo/product.html"><b>Product</b><span>Gallery, 360° view, set pricing, fitment</span><br><i>Open →</i></a>
+  </div>
+  <div class="note"><b>The 3D wheel in the demo is a stand-in we built in code.</b> In the final site, the hero and product 3D views use Neo’s own 3D renders of each wheel, exported as short videos or interactive models.</div>
+</section>
+
+<section>
+  <span class="k">Scope · What we will deliver</span>
+  <h2 class="h">Ten things this project covers</h2>
+  <div class="points">
+    <div class="pt"><div><h3>A new design system in white and Neo red</h3><p>Typography, colours, buttons, icons, product cards and spacing, applied consistently on every page and every screen size.</p></div></div>
+    <div class="pt"><div><h3>Cinematic 3D hero carousel <span class="tag">Key feature</span></h3><p>Up to 4 slides, each with a rotating wheel, bold headline and shop button. Built from your existing 3D renders, as looping video or an interactive model, with a fast fallback image on slow connections.</p></div></div>
+    <div class="pt"><div><h3>Homepage redesign</h3><p>Hero, shop by car and size finder, brands, best sellers, featured design story, WheelMatch, why Neo, reviews, video and blog, on desktop and mobile.</p></div></div>
+    <div class="pt"><div><h3>Smart filters, shop by vehicle or by size <span class="tag">Key feature</span></h3><p>Make, model and variant, or diameter, PCD and width. Then refine by size, design, finish, price and offers, with result counts, removable filter tags, sorting and a mobile filter sheet.</p></div></div>
+    <div class="pt"><div><h3>E-commerce listing pages</h3><p>All car, size, design and sale listings: 3–4 large products per row, finish swatches, price with savings, and Buy Now and WhatsApp on every product. SEO text and FAQs at the bottom of each page.</p></div></div>
+    <div class="pt"><div><h3>Product page, rebuilt from scratch</h3><p>Photo gallery, 360° view and “see it on your car”, per-wheel and set-of-4/5 pricing, finish and size switchers, a fitment check, offers, spec cards, comparison and warranty tabs, related products, and a sticky Buy bar on mobile.</p></div></div>
+    <div class="pt"><div><h3>About 20 static pages redesigned</h3><p>About, Contact, FAQ, Warranty, policies, dealer pages, guides and more. You supply the content; we suggest structure and improved copy where it helps.</p></div></div>
+    <div class="pt"><div><h3>Cart, checkout and account screens restyled</h3><p>New look in the same flow. Payment gateway and order logic stay as they are.</p></div></div>
+    <div class="pt"><div><h3>Mobile-first and fast</h3><p>Designed for phones first: tap-to-call, WhatsApp, thumb-friendly filters, lazy-loaded images and lightweight 3D that only loads when needed.</p></div></div>
+    <div class="pt"><div><h3>SEO-safe launch and 30 days of support</h3><p>Every URL kept, a full before-and-after crawl check on staging, then go-live. Any bug found in the first 30 days is fixed at no cost.</p></div></div>
+  </div>
+</section>
+
+<section>
+  <span class="k">SEO protection</span>
+  <h2 class="h">New content, <i>same URLs.</i></h2>
+  <div class="two">
+    <div class="box">
+      <h3>Stays exactly the same</h3>
+      <ul>
+        <li>Every URL: products, car pages, sizes, blog, categories</li>
+        <li>Canonical tags, sitemap, robots.txt and redirects</li>
+        <li>Analytics, tracking and Search Console</li>
+        <li>Payment gateway and order logic</li>
+      </ul>
+    </div>
+    <div class="box dark">
+      <h3>Improves, with your sign-off</h3>
+      <ul>
+        <li>Page design, layout and mobile experience</li>
+        <li>Page text, headings and FAQs, rewritten with SEO in mind</li>
+        <li>Structured data for products, prices and reviews</li>
+        <li>Page speed and Core Web Vitals</li>
+      </ul>
+      <p style="margin-top:14px;font-size:13.5px;color:#aaa">Any change to titles, meta descriptions or headings is shared with you before launch.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <span class="k">What changed from v1</span>
+  <h2 class="h">Why the scope grew</h2>
+  <table class="cmp">
+    <tr><th>Area</th><th>v1 (₹75,000)</th><th>v2 (₹1,25,000)</th></tr>
+    <tr><td>Hero</td><td>Static image hero</td><td>3D / video wheel carousel from Neo’s renders</td></tr>
+    <tr><td>Filters</td><td>Restyle of existing filters</td><td>New vehicle and size filters with design, finish, price and width</td></tr>
+    <tr><td>Listing pages</td><td>Visual refresh</td><td>Full e-commerce layout, Buy Now on every product</td></tr>
+    <tr><td>Product page</td><td>Re-arranged layout</td><td>Rebuilt with 360° view, set pricing, fitment check</td></tr>
+    <tr><td>Content</td><td>Existing content only</td><td>Rewritten content and about 20 static pages redesigned</td></tr>
+    <tr><td>Support</td><td>15 days</td><td>30 days</td></tr>
+  </table>
+</section>
+
+<section>
+  <span class="k">Keeping it focused</span>
+  <h2 class="h">What’s <i>not</i> included</h2>
+  <div class="two">
+    <div class="box"><ul>
+      <li>New 3D modelling or photoshoots (we use your existing renders)</li>
+      <li>Changes to payment, shipping or order logic</li>
+      <li>Hosting or server migration</li>
+      <li>New backend features beyond what filters need</li>
+    </ul></div>
+    <div class="box"><ul>
+      <li>Writing all static-page content from scratch (you supply it, we polish)</li>
+      <li>Paid SEO or ad campaigns</li>
+      <li>Changes to Neo WheelMatch</li>
+      <li>More than 2 rounds of design revisions per page type</li>
+    </ul></div>
+  </div>
+</section>
+
+<section>
+  <span class="k">Timeline</span>
+  <h2 class="h">One launch, <i>about 6 weeks.</i></h2>
+  <div class="tl">
+    <div><b>Week 1</b><p>Final designs for home, listing and product, built on the demo. 2 revision rounds.</p></div>
+    <div><b>Week 2</b><p>3D hero from your renders. Design system, header, footer, homepage on staging.</p></div>
+    <div><b>Week 3</b><p>Filters and all listing pages, connected to your live catalogue.</p></div>
+    <div><b>Week 4–5</b><p>Product page, cart, checkout and about 20 static pages.</p></div>
+    <div><b>Week 6</b><p>Cross-device QA, SEO crawl check, your sign-off, go live.</p></div>
+  </div>
+  <p style="margin-top:14px;font-size:14px">Assumes feedback within 2 working days of each review, and static-page content from your team by week 3.</p>
+</section>
+
+<section>
+  <span class="k">Investment</span>
+  <h2 class="h">Fixed price, <i>no surprises.</i></h2>
+  <div class="price">
+    <div class="amt">
+      <div>
+        <p class="lbl">Complete redesign · one project, no phases</p>
+        <div class="num">₹1,25,000</div>
+        <p>+ GST as applicable · fixed price for the full scope above</p>
+      </div>
+      <ul class="inc">
+        <li>3D hero carousel, homepage and all listing pages</li>
+        <li>Smart filters by vehicle and by size</li>
+        <li>Rebuilt product page with 360° view</li>
+        <li>About 20 static pages, cart and checkout restyled</li>
+        <li>Desktop, tablet and mobile</li>
+        <li>SEO-safe launch and 30 days of support</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Payment terms</h3>
+      <ul>
+        <li>40% to start the project</li>
+        <li>30% on design sign-off</li>
+        <li>30% on go-live</li>
+      </ul>
+      <h3 style="margin-top:16px">We’ll need from you</h3>
+      <ul>
+        <li>Access to the current code and a staging copy</li>
+        <li>Your 3D render files for each wheel</li>
+        <li>Content for the static pages</li>
+        <li>One point of contact for feedback</li>
+      </ul>
+    </div>
+  </div>
+  <div class="sign"><div>For Neo Wheels Limited</div><div>Date</div></div>
+</section>
+
+</div>
+</body>
+</html>
