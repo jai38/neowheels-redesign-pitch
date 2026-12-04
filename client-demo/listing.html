@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Live URL stays: https://www.neowheels.com/car/hyundai-creta -->
+<title>Neo Wheels - Model Match</title>
+<link rel="stylesheet" href="assets/demo.css">
+<style>
+.lhead{background:linear-gradient(180deg,var(--soft),#fff);padding:30px 0 0}
+.crumbs{display:flex;gap:8px;font-size:13px;color:var(--mute);margin-bottom:22px;flex-wrap:wrap}
+.crumbs a:hover{color:var(--ink)}.crumbs b{color:var(--ink);font-weight:500}
+.ltop{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end}
+.ltop h1{font:800 clamp(32px,4vw,54px)/1.02 var(--head);letter-spacing:-.03em;margin:12px 0 10px}
+.ltop p{color:var(--ink2);max-width:600px}
+.vcard{display:flex;gap:18px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 20px;box-shadow:0 20px 40px -30px #0004}
+.vcard svg.car{width:110px}
+.vcard small{display:block;font:600 11px var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.vcard b{font:700 18px var(--head)}
+.vcard .ok{display:flex;gap:6px;align-items:center;color:var(--green);font-size:13px;font-weight:600;margin-top:4px}
+.vcard a{font:600 13px var(--head);color:var(--red);margin-left:10px;white-space:nowrap}
+/* mode bar (BBS-style vehicle / size) */
+.mode{margin-top:28px;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px}
+.mtabs{display:flex;background:var(--soft);border-radius:12px;padding:4px}
+.mtabs button{border:0;background:none;padding:11px 16px;border-radius:9px;font:600 13.5px var(--head);color:var(--mute);cursor:pointer}
+.mtabs button.on{background:#fff;color:var(--ink);box-shadow:0 3px 10px -5px #0003}
+.mrow{display:none;grid-template-columns:repeat(3,1fr) auto;gap:8px}
+.mrow.on{display:grid}
+.mrow select{height:46px;border:1px solid var(--line);border-radius:12px;padding:0 36px 0 14px;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' fill='none' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 14px center;font-weight:500;font-size:14.5px}
+.mrow .btn{height:46px;border-radius:12px}
+/* layout */
+.shop{display:grid;grid-template-columns:270px 1fr;gap:36px;padding-top:30px}
+.side{position:sticky;top:96px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;padding-right:6px;scrollbar-width:thin}
+.fgroup{border-bottom:1px solid var(--line);padding:18px 0}
+.fgroup:first-child{padding-top:0}
+.fgroup h4{font:700 14px var(--head);display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.fgroup h4 small{font:500 12px var(--body);color:var(--mute)}
+.chk{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:14.5px;cursor:pointer}
+.chk input{appearance:none;width:18px;height:18px;border:1.5px solid #c9c9c5;border-radius:5px;display:grid;place-items:center;flex:none;cursor:pointer;transition:.15s}
+.chk input:checked{background:var(--ink);border-color:var(--ink)}
+.chk input:checked::after{content:"";width:9px;height:5px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.chk span{flex:1}.chk em{font-style:normal;color:var(--mute);font-size:12.5px}
+.chk input:disabled{opacity:.6}
+.sizepills{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.sizepills button{height:46px;border:1px solid var(--line);border-radius:12px;background:#fff;font:700 15px var(--head);cursor:pointer;transition:.15s}
+.sizepills button small{display:block;font:500 10.5px var(--body);color:var(--mute)}
+.sizepills button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sizepills button.on small{color:#aaa}
+.fin{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.fin button{display:flex;gap:8px;align-items:center;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px;font-size:12.5px;text-align:left;cursor:pointer;line-height:1.2}
+.fin button i{width:20px;height:20px;border-radius:50%;flex:none;background:conic-gradient(var(--a) 0 50%,var(--b) 0 100%);outline:1px solid #0002}
+.fin button.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.range{position:relative;height:30px}
+.range input{position:absolute;inset:0;width:100%;appearance:none;background:none;pointer-events:none}
+.range input::-webkit-slider-thumb{appearance:none;pointer-events:auto;width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid var(--red);cursor:pointer;box-shadow:0 2px 6px #0002}
+.range .track{position:absolute;left:0;right:0;top:13px;height:4px;border-radius:4px;background:var(--line)}
+.range .fill{position:absolute;top:13px;height:4px;background:var(--red);border-radius:4px}
+.pvals{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-top:6px}
+.pcdnote{background:#eefaf2;color:#106a33;border-radius:10px;padding:10px 12px;font-size:12.5px;margin-top:8px}
+/* toolbar */
+.tool{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+.tool .count{font:600 15px var(--head)}
+.tool .count span{color:var(--mute);font:500 14px var(--body)}
+.tool .r{display:flex;gap:8px;align-items:center}
+.tool select{height:42px;border:1px solid var(--line);border-radius:999px;padding:0 34px 0 16px;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' fill='none' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 14px center;font-weight:500;font-size:14px}
+.cols{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.cols button{border:0;background:none;width:36px;height:34px;border-radius:999px;cursor:pointer;display:grid;place-items:center}
+.cols button.on{background:var(--ink)}.cols button.on svg{stroke:#fff}
+.cols svg{width:16px;height:16px;stroke:var(--ink);fill:none;stroke-width:1.8}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px;min-height:0}
+.chips button{border:0;background:var(--soft);border-radius:999px;padding:8px 12px;font-size:13px;font-weight:500;cursor:pointer}
+.chips button::after{content:" ✕";color:var(--mute)}
+.chips .clear{background:none;color:var(--red);font-weight:600}.chips .clear::after{content:""}
+.pgrid.c3{grid-template-columns:repeat(3,1fr)}
+.empty{grid-column:1/-1;text-align:center;padding:80px 20px;color:var(--mute)}
+.loadmore{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:36px;color:var(--mute);font-size:13.5px}
+.loadmore .bar{width:220px;height:3px;background:var(--line);border-radius:3px;overflow:hidden}
+.loadmore .bar i{display:block;height:100%;background:var(--ink)}
+/* seo block */
+.seo{display:grid;grid-template-columns:1.2fr 1fr;gap:50px;margin-top:90px;padding-top:60px;border-top:1px solid var(--line)}
+.seo h2{font:700 28px/1.15 var(--head);letter-spacing:-.02em;margin-bottom:14px}
+.seo p{color:var(--ink2);margin-bottom:12px}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;list-style:none;font:600 16px var(--head);display:flex;justify-content:space-between}
+summary::after{content:"+";color:var(--red);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin-top:10px;font-size:14.5px}
+.mbar,.sheet-head,.sheet-foot,.scrim{display:none}
+@media (max-width:1100px){.shop{grid-template-columns:240px 1fr;gap:24px}.pgrid.c3{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:860px){
+  .ltop{grid-template-columns:1fr}.vcard{padding:12px 14px}.vcard svg.car{width:80px}
+  .mode{grid-template-columns:1fr}.mrow{grid-template-columns:1fr 1fr}.mrow select:first-child{grid-column:1/-1}.mrow .btn{grid-column:1/-1}
+  .shop{grid-template-columns:1fr;padding-top:0}
+  .side{position:fixed;inset:auto 0 0 0;top:auto;max-height:86vh;z-index:130;background:#fff;border-radius:24px 24px 0 0;padding:0 20px 90px;transform:translateY(105%);transition:.35s cubic-bezier(.2,.7,.2,1);box-shadow:0 -20px 60px #0003}
+  .side.open{transform:none}
+  .sheet-head{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#fff;padding:18px 0 12px;z-index:2;font:700 18px var(--head)}
+  .sheet-head button{border:0;background:var(--soft);width:36px;height:36px;border-radius:50%;font-size:16px}
+  .sheet-foot{display:grid;grid-template-columns:1fr 2fr;gap:8px;position:fixed;left:0;right:0;bottom:0;background:#fff;padding:12px 20px;border-top:1px solid var(--line)}
+  .side:not(.open) .sheet-foot{display:none}
+  .scrim{display:block;position:fixed;inset:0;background:#0006;z-index:125;opacity:0;pointer-events:none;transition:.3s}.scrim.on{opacity:1;pointer-events:auto}
+  .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:sticky;top:64px;z-index:20;background:#fff;padding:10px 0;margin:0 0 6px}
+  .mbar button,.mbar select{height:44px;border:1px solid var(--line);border-radius:999px;background:#fff;font:600 14px var(--head);display:flex;align-items:center;justify-content:center;gap:8px}
+  .mbar select{appearance:none;text-align:center;padding:0 12px}
+  .mbar i{font-style:normal;background:var(--red);color:#fff;border-radius:999px;font-size:11px;padding:1px 7px}
+  .tool .r{display:none}
+  .pgrid.c3,.pgrid{grid-template-columns:1fr 1fr}
+  .seo{grid-template-columns:1fr;gap:30px;margin-top:60px}
+}
+</style>
+</head>
+<body data-page="listing">
+
+<section class="lhead">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Home</a>/<a href="listing.html#by-car">Shop by Car</a>/<a href="#">Hyundai</a>/<b>Creta</b></div>
+    <div class="ltop">
+      <div>
+        <span class="eyebrow">Model match</span>
+        <h1>Alloy wheels for Hyundai Creta</h1>
+        <p><b id="total">69</b> designs that fit your Creta exactly, with no modifications. PCD 5×114.3, sizes 16" to 20", all BIS certified with a lifetime structural warranty.</p>
+      </div>
+      <div class="vcard">
+        <svg class="car" viewBox="0 0 300 110"><ellipse cx="150" cy="100" rx="140" ry="6" fill="#0000001a"/><path d="M14 80 Q16 58 52 52 L96 26 Q120 14 182 16 L226 48 Q282 54 288 78 L288 86 L14 86Z" fill="#26282c"/><path d="M104 32 L178 22 L212 50 L96 54Z" fill="#9aa7b2" opacity=".55"/><circle cx="76" cy="86" r="22" fill="#111"/><circle cx="76" cy="86" r="15" fill="#d8d8d8" stroke="#e2231a" stroke-width="1.5"/><circle cx="228" cy="86" r="22" fill="#111"/><circle cx="228" cy="86" r="15" fill="#d8d8d8" stroke="#e2231a" stroke-width="1.5"/></svg>
+        <div><small>Your car</small><b>Hyundai Creta</b><div class="ok">✓ Fitment verified · 5×114.3</div></div>
+        <a href="#mode">Change</a>
+      </div>
+    </div>
+    <div class="mode" id="mode">
+      <div class="mtabs"><button class="on" data-m="car" id="by-car">Shop by vehicle</button><button data-m="size" id="by-size">Shop by size</button></div>
+      <div class="mrow on" data-r="car"><select id="mk"></select><select id="md"></select><select><option>All variants</option><option>E / S (16")</option><option>SX (17")</option><option>N Line (18")</option></select><button class="btn btn-dark">Update</button></div>
+      <div class="mrow" data-r="size"><select><option>Diameter: 17"</option><option>16"</option><option>18"</option><option>20"</option></select><select><option>PCD: 5 × 114.3</option><option>4 × 100</option><option>5 × 139.7</option></select><select><option>Width: Any</option><option>6.5"</option><option>7"</option><option>7.5"</option><option>8"</option><option>8.5"</option><option>9"+</option></select><button class="btn btn-dark">Search</button></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="shop">
+    <aside class="side" id="side">
+      <div class="sheet-head">Filters <button onclick="closeSheet()">✕</button></div>
+      <div class="fgroup"><h4>Wheel size <small>inch</small></h4><div class="sizepills" id="fSize"></div></div>
+      <div class="fgroup"><h4>Price per wheel</h4>
+        <div class="range"><div class="track"></div><div class="fill" id="pfill"></div><input type="range" id="pmin" step="100"><input type="range" id="pmax" step="100"></div>
+        <div class="pvals"><span id="pminv"></span><span id="pmaxv"></span></div></div>
+      <div class="fgroup"><h4>Design <small id="dcount"></small></h4><div id="fDesign"></div></div>
+      <div class="fgroup"><h4>Finish</h4><div class="fin" id="fFinish"></div></div>
+      <div class="fgroup"><h4>Rim width</h4><div id="fWidth"></div></div>
+      <div class="fgroup"><h4>Offers</h4><label class="chk"><input type="checkbox" id="fNew"><span>New arrivals</span></label><label class="chk"><input type="checkbox" id="fBest"><span>Bestsellers</span></label><label class="chk"><input type="checkbox" id="fSale"><span>On sale (save ₹1,000)</span></label></div>
+      <div class="fgroup"><h4>PCD</h4><label class="chk"><input type="checkbox" checked disabled><span>5 × 114.3</span><em>69</em></label><div class="pcdnote">✓ Matched automatically to your Hyundai Creta.</div></div>
+      <div class="sheet-foot"><button class="btn btn-line" onclick="reset()">Clear</button><button class="btn btn-red" onclick="closeSheet()" id="showN">Show results</button></div>
+    </aside>
+    <div class="scrim" id="scrim" onclick="closeSheet()"></div>
+
+    <main>
+      <div class="mbar"><button onclick="openSheet()">⚙ Filters <i id="fcount">0</i></button><select id="sortM"><option value="pop">Sort: Popular</option><option value="lo">Price: Low to high</option><option value="hi">Price: High to low</option><option value="size">Size: Small to large</option></select></div>
+      <div class="tool">
+        <div class="count" id="count"></div>
+        <div class="r">
+          <select id="sort"><option value="pop">Sort: Most popular</option><option value="lo">Price: Low to high</option><option value="hi">Price: High to low</option><option value="size">Size: Small to large</option><option value="new">Newest first</option></select>
+          <div class="cols"><button data-c="3" class="on" title="3 per row"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></button><button data-c="4" title="4 per row"><svg viewBox="0 0 24 24"><path d="M3 3h4v4H3zM10 3h4v4h-4zM17 3h4v4h-4zM3 10h4v4H3zM10 10h4v4h-4zM17 10h4v4h-4zM3 17h4v4H3zM10 17h4v4h-4zM17 17h4v4h-4z"/></svg></button></div>
+        </div>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div class="pgrid c3" id="grid"></div>
+      <div class="loadmore" id="more"></div>
+    </main>
+  </div>
+
+  <section class="seo">
+    <div>
+      <h2>Alloy wheels for Hyundai Creta: a quick guide</h2>
+      <p>The Hyundai Creta uses a 5×114.3 PCD with a 67.1 mm centre bore. Factory wheels are 16" or 17" depending on variant. Neo Wheels offers Creta-ready designs from 16" to 20", all built to exact fitment with no modification required.</p>
+      <p>For everyday comfort, 16" and 17" designs keep a plush ride. 18" is the most popular upgrade for a sportier stance, and 20" makes a full statement build. Every Neo wheel is BIS certified, ARAI tested and covered by a limited lifetime structural warranty.</p>
+    </div>
+    <div>
+      <details open><summary>Will these alloys fit my Creta without modification?</summary><p>Yes. Every design on this page is matched to the Creta’s PCD, centre bore and offset range.</p></details>
+      <details><summary>Which size is best for the Creta?</summary><p>17" and 18" are the most popular. Our team can help on WhatsApp if you’re unsure.</p></details>
+      <details><summary>Do I need new tyres for 18" wheels?</summary><p>Yes, a larger rim needs a lower-profile tyre. We’ll recommend the right size.</p></details>
+      <details><summary>What warranty do I get?</summary><p>A limited lifetime structural warranty, with online warranty registration.</p></details>
+    </div>
+  </section>
+</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/demo.js"></script>
+<script>
+const N = NEO, P = N.products, q = new URLSearchParams(location.search);
+const st = { size: new Set(q.get("s") ? [+q.get("s")] : []), design: new Set(q.get("d") ? [q.get("d")] : []), finish: new Set(), width: new Set(), nw: false, best: false, sale: q.get("sale") === "1", min: 0, max: 0, sort: "pop", cols: 3, show: 12 };
+const prices = P.map(p => p.price), PMIN = Math.floor(Math.min(...prices) / 100) * 100, PMAX = Math.ceil(Math.max(...prices) / 100) * 100;
+st.min = PMIN; st.max = PMAX;
+const cnt = (fn) => P.filter(fn).length;
+const uniq = (k) => [...new Set(P.map(p => p[k]))];
+
+// build filter UI
+const sizes = uniq("dia").sort((a, b) => a - b);
+fSize.innerHTML = sizes.map(s => `<button data-v="${s}">${s}"<small>${cnt(p => p.dia === s)} fits</small></button>`).join("");
+const designs = uniq("design").sort((a, b) => cnt(p => p.design === b) - cnt(p => p.design === a));
+dcount.textContent = designs.length + " designs";
+fDesign.innerHTML = designs.map(d => `<label class="chk"><input type="checkbox" value="${d}"><span>${d}</span><em>${cnt(p => p.design === d)}</em></label>`).join("");
+const fins = uniq("finish");
+fFinish.innerHTML = fins.map(f => { const x = P.find(p => p.finish === f); return `<button data-v="${f}" style="--a:${x.sw[0]};--b:${x.sw[1]}"><i></i>${x.finishName}</button>`; }).join("");
+const widths = uniq("width").sort((a, b) => a - b);
+fWidth.innerHTML = widths.map(w => `<label class="chk"><input type="checkbox" value="${w}"><span>${w}" wide</span><em>${cnt(p => p.width === w)}</em></label>`).join("");
+[pmin, pmax].forEach(r => { r.min = PMIN; r.max = PMAX; });
+pmin.value = PMIN; pmax.value = PMAX;
+
+const sync = () => {
+  fSize.querySelectorAll("button").forEach(b => b.classList.toggle("on", st.size.has(+b.dataset.v)));
+  fDesign.querySelectorAll("input").forEach(i => i.checked = st.design.has(i.value));
+  fFinish.querySelectorAll("button").forEach(b => b.classList.toggle("on", st.finish.has(b.dataset.v)));
+  fWidth.querySelectorAll("input").forEach(i => i.checked = st.width.has(+i.value));
+  fNew.checked = st.nw; fSale.checked = st.sale; fBest.checked = st.best;
+  pmin.value = st.min; pmax.value = st.max;
+  pminv.textContent = N.inr(st.min); pmaxv.textContent = N.inr(st.max);
+  pfill.style.left = ((st.min - PMIN) / (PMAX - PMIN)) * 100 + "%"; pfill.style.right = (100 - ((st.max - PMIN) / (PMAX - PMIN)) * 100) + "%";
+};
+const toggle = (set, v) => set.has(v) ? set.delete(v) : set.add(v);
+fSize.onclick = e => { const b = e.target.closest("button"); if (b) { toggle(st.size, +b.dataset.v); render(); } };
+fDesign.onchange = e => { toggle(st.design, e.target.value); render(); };
+fFinish.onclick = e => { const b = e.target.closest("button"); if (b) { toggle(st.finish, b.dataset.v); render(); } };
+fWidth.onchange = e => { toggle(st.width, +e.target.value); render(); };
+fNew.onchange = () => { st.nw = fNew.checked; render(); };
+fSale.onchange = () => { st.sale = fSale.checked; render(); };
+fBest.onchange = () => { st.best = fBest.checked; render(); };
+pmin.oninput = () => { st.min = Math.min(+pmin.value, st.max - 500); render(); };
+pmax.oninput = () => { st.max = Math.max(+pmax.value, st.min + 500); render(); };
+sort.onchange = () => { st.sort = sort.value; sortM.value = sort.value; render(); };
+sortM.onchange = () => { st.sort = sortM.value; sort.value = sortM.value; render(); };
+document.querySelectorAll(".cols button").forEach(b => b.onclick = () => { st.cols = +b.dataset.c; document.querySelectorAll(".cols button").forEach(x => x.classList.toggle("on", x === b)); grid.classList.toggle("c3", st.cols === 3); });
+function reset() { st.size.clear(); st.design.clear(); st.finish.clear(); st.width.clear(); st.nw = st.best = st.sale = false; st.min = PMIN; st.max = PMAX; render(); }
+function openSheet() { side.classList.add("open"); scrim.classList.add("on"); }
+function closeSheet() { side.classList.remove("open"); scrim.classList.remove("on"); }
+
+function filtered() {
+  let r = P.filter(p => (!st.size.size || st.size.has(p.dia)) && (!st.design.size || st.design.has(p.design)) && (!st.finish.size || st.finish.has(p.finish)) &&
+    (!st.width.size || st.width.has(p.width)) && (!st.nw || p.badge === "New") && (!st.best || p.badge === "Bestseller") && (!st.sale || p.mrp - p.price >= 1000) && p.price >= st.min && p.price <= st.max);
+  const s = { pop: (a, b) => a.rank - b.rank, lo: (a, b) => a.price - b.price, hi: (a, b) => b.price - a.price, size: (a, b) => a.dia - b.dia || a.price - b.price, new: (a, b) => (b.badge === "New") - (a.badge === "New") }[st.sort];
+  return r.sort(s);
+}
+function render() {
+  sync();
+  const r = filtered();
+  document.getElementById("count").innerHTML = `${r.length} alloys <span>for Hyundai Creta</span>`;
+  showN.textContent = `Show ${r.length} results`;
+  const chips = [...[...st.size].map(v => [`${v}"`, () => st.size.delete(v)]), ...[...st.design].map(v => [v, () => st.design.delete(v)]),
+    ...[...st.finish].map(v => [N.FIN[v]?.[0] || v, () => st.finish.delete(v)]), ...[...st.width].map(v => [`${v}" wide`, () => st.width.delete(v)]),
+    ...(st.nw ? [["New arrivals", () => st.nw = false]] : []), ...(st.best ? [["Bestsellers", () => st.best = false]] : []), ...(st.sale ? [["On sale", () => st.sale = false]] : []),
+    ...(st.min > PMIN || st.max < PMAX ? [[`${N.inr(st.min)}–${N.inr(st.max)}`, () => { st.min = PMIN; st.max = PMAX; }]] : [])];
+  fcount.textContent = chips.length;
+  document.getElementById("chips").innerHTML = chips.map((c, i) => `<button data-i="${i}">${c[0]}</button>`).join("") + (chips.length ? '<button class="clear" data-i="x">Clear all</button>' : "");
+  document.getElementById("chips").onclick = e => { const b = e.target.closest("button"); if (!b) return; b.dataset.i === "x" ? reset() : (chips[+b.dataset.i][1](), render()); };
+  const shown = r.slice(0, st.show);
+  grid.innerHTML = shown.length ? shown.map(N.card).join("") : '<div class="empty"><h3 class="h" style="font-size:22px;color:var(--ink)">No alloys match these filters</h3><p>Try removing a filter, or <a href="#" onclick="reset();return false" style="color:var(--red);font-weight:600">clear all</a>.</p></div>';
+  more.innerHTML = r.length > st.show ? `Showing ${shown.length} of ${r.length}<div class="bar"><i style="width:${shown.length / r.length * 100}%"></i></div><button class="btn btn-line" onclick="st.show+=12;render()">Load more alloys</button>` : (r.length ? `You’ve seen all ${r.length} alloys` : "");
+  N.reveal("#grid .pcard");
+}
+const mk = document.getElementById("mk"), md = document.getElementById("md");
+Object.keys(N.makes).forEach(m => mk.add(new Option(m)));
+const fillModels = () => { md.length = 0; N.makes[mk.value].forEach(m => md.add(new Option(m))); };
+mk.value = "Hyundai"; fillModels(); md.value = "Creta"; mk.onchange = fillModels;
+document.querySelectorAll(".mtabs button").forEach(b => b.onclick = () => { document.querySelectorAll(".mtabs button").forEach(x => x.classList.toggle("on", x === b)); document.querySelectorAll(".mrow").forEach(r => r.classList.toggle("on", r.dataset.r === b.dataset.m)); });
+if (location.hash === "#by-size") document.getElementById("by-size").click();
+render();
+</script>
+</body>
+</html>
